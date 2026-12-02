@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jus Ikin — Segarnya Dekat dengan Anda</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#24583e;--t:#245c1a;--cream:#f1e9c6;--lime:#c5dfa5;--ink:#111}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,sans-serif;color:var(--ink);background:linear-gradient(135deg,#f7f3e3 40%,#c5e1a3)}
+button,input,textarea{font:inherit}button{cursor:pointer;border:0}
+[hidden]{display:none!important}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d87722;outline-offset:2px}
+.top{background:var(--g);color:#fff;text-align:center;padding:16px;font:700 28px "Space Mono",monospace}
+.nav{background:#fff;display:flex;justify-content:space-between;padding:10px 14px;box-shadow:0 3px 8px #0003;position:sticky;top:0;z-index:20;gap:8px}
+.nav div{display:flex;gap:8px}
+.pill{background:#ececec;border-radius:999px;padding:9px 16px;font-size:16px}
+.pill.on{background:#d9e6cc;font-weight:700}
+.wrap{max-width:1200px;margin:auto;padding:0 20px}
+h1.t{font-size:clamp(2.4rem,6vw,4rem);color:var(--t);text-align:center;margin:36px 0 8px;text-shadow:2px 3px 4px #0003}
+.sub{text-align:center;font-weight:700;font-size:1.3rem;margin:0 0 30px}
+.btn{background:var(--g);color:#fff;border-radius:12px;padding:14px 22px;font-weight:700;min-height:48px}
+.btn:disabled{opacity:.6}
+.card{background:#fff;border-radius:34px;padding:28px;box-shadow:0 8px 24px #0002}
+.field{width:100%;border:1px solid #b8d08f;border-radius:14px;padding:13px;background:#fff;margin-top:6px}
+.err{color:#a52918;font-weight:600}
+/* home */
+.hero{background:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;padding:40px 6vw}
+.hero h1{font-size:clamp(2rem,5vw,3.6rem);color:var(--g);margin:10px 0;line-height:1.1}
+.bar{display:inline-block;background:var(--g);color:#fff;font-weight:700;font-size:13px;padding:4px 14px}
+.hero img{width:100%;max-height:460px;object-fit:contain}
+.cats{background:var(--lime);padding:26px 20px 36px;text-align:center}
+.cats h2{margin:0;color:var(--t);font-size:2rem}
+.chip{display:inline-block;background:#fff;border-radius:999px;padding:4px 16px;font-weight:700;color:var(--g);font-size:14px}
+.tiles{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.tile{width:180px;height:210px;border-radius:22px;background:#fff;position:relative;overflow:hidden;box-shadow:0 6px 14px #0003;padding:0}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile b{position:absolute;top:10px;left:0;right:0;font-size:30px;line-height:.95;color:#e8372c;text-shadow:0 1px 3px #fff}
+.fav{background:var(--cream);padding:30px 20px}
+.favbox{background:#2b3a22;color:#fff;border-radius:24px;max-width:1150px;margin:auto;padding:34px 20px;box-shadow:0 8px 20px #0004}
+.favbox h3{font:700 clamp(1.2rem,3vw,1.9rem) "Space Mono",monospace;margin:6px 0}
+.car{display:flex;align-items:center;gap:12px;margin-top:20px;justify-content:center}
+.car .arr{width:44px;height:44px;border-radius:50%;background:transparent;border:2px solid #fff;color:#fff;font-size:20px;flex:none}
+.favs{display:flex;gap:18px;overflow:hidden;justify-content:center}
+.fc{background:var(--cream);color:var(--ink);border-radius:14px;padding:12px;width:210px;flex:none;text-align:left}
+.fc .im{height:170px;background:#fff;border-radius:8px;position:relative;overflow:hidden}
+.fc img{width:100%;height:100%;object-fit:cover}
+.bs{position:absolute;top:6px;left:6px;background:#d11;color:#fff;font-size:10px;font-weight:700;padding:1px 5px}
+.info{background:var(--cream);padding:10px 20px 30px}
+.infob{max-width:1150px;margin:auto;background:var(--lime);border:1px solid #6a8f5a;border-radius:10px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:22px 0}
+.infob>div{padding:6px 16px;border-right:2px solid var(--ink)}.infob>div:last-child{border:0}
+.infob h4{margin:0 0 10px;font-size:1.6rem;font-weight:500}
+.tag{background:var(--g);color:#fff;border-radius:10px;padding:10px 14px;display:inline-block;font-weight:500}
+.hrs{border:2px solid var(--g);background:#fff;border-radius:999px;padding:10px 24px;display:inline-block;font-size:1.3rem}
+.story{min-height:560px;background:#555 center/cover;display:flex;align-items:center;padding:40px 5vw;position:relative}
+.story img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story p{position:relative;background:#ffffff26;backdrop-filter:blur(8px);border:1px solid #fff9;border-radius:28px;padding:34px;max-width:620px;color:#fff;font-size:1.2rem;line-height:1.5;text-align:justify;margin:0}
+footer{background:var(--g);color:#fff;padding:36px 6vw;display:grid;grid-template-columns:1fr 2fr 1.2fr;gap:24px}
+footer h2{margin:0 0 6px;font-size:2.2rem}footer b{display:block;margin-bottom:8px}
+/* menu */
+.mw{display:grid;grid-template-columns:290px 1fr;min-height:80vh}
+.side{background:#faf1c3;border-right:5px solid var(--g);padding:24px 14px}
+.side h2{margin:0;font-size:3rem;color:var(--t)}
+.mood{display:inline-block;background:#fff;border-radius:999px;padding:3px 16px;font-weight:700;color:var(--g);box-shadow:0 3px 6px #0003;margin-bottom:30px}
+.grp{width:100%;text-align:left;background:transparent;border:1px solid #9aa684;border-radius:18px;padding:18px;font-weight:700;font-size:1.3rem;color:var(--t);display:flex;justify-content:space-between;margin-top:14px;box-shadow:0 3px 6px #0002}
+.grp.on{background:#e8e2a8;border-left:8px solid var(--g)}
+.subs{background:#fffdee;border:1px solid #9aa684;border-radius:16px;padding:10px 16px;margin-top:8px}
+.subs button{display:block;background:none;padding:8px 0;font-size:1.05rem;text-align:left;width:100%}
+.mm{background:var(--lime);padding:30px 4vw}
+.search{width:100%;border:2px solid #333;border-radius:999px;padding:16px 24px;font-size:1.1rem}
+.mm h1{font-size:3.2rem;color:var(--t);margin:30px 0 10px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.chips button{border:2px solid var(--g);background:transparent;color:var(--g);border-radius:999px;padding:9px 18px;font-weight:600;font-size:1.05rem}
+.chips .on{background:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px}
+.pc{background:#fff;border-radius:22px;padding:12px;display:flex;flex-direction:column;box-shadow:0 5px 12px #0002}
+.pc .im{height:170px;border-radius:14px;background:#c4c4c4;overflow:hidden}.pc img{width:100%;height:100%;object-fit:cover}
+.pc b{font-size:1.3rem;margin:10px 4px 0}.pc span{margin:2px 8px;font-size:1.15rem}
+.pc button{align-self:flex-end;background:var(--g);color:#fff;width:46px;height:42px;border-radius:12px;font-size:24px;margin-top:6px}
+/* order */
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;max-width:1200px;margin:auto;padding:0 20px 60px;align-items:start}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0}
+.seg{display:flex;background:#c5dfa5;border-radius:999px;padding:4px;box-shadow:0 3px 6px #0002}
+.seg button{flex:1;background:none;border-radius:999px;padding:8px;font-size:11px;display:flex;flex-direction:column;align-items:center}
+.seg button span{font-size:28px}.seg .on{background:#d9e6cc;box-shadow:0 2px 5px #0003}
+.qty button{width:34px;height:34px;border-radius:10px;background:#e4ecda;font-size:18px}
+.qr{width:100%;aspect-ratio:1/1.1;border:1px solid var(--g);border-radius:12px;object-fit:contain;background:#fff}
+.fruit-field{position:relative;height:320px;overflow:hidden;border-radius:24px;background:linear-gradient(160deg,#e7f2d2,#c9e5bd);touch-action:none;user-select:none}
+.fr{position:absolute;font-size:48px;pointer-events:auto}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#183b2c;color:#fff;padding:12px 20px;border-radius:12px;z-index:50}
+@media(max-width:800px){.hero,.two,.mw,footer,.infob{grid-template-columns:1fr}.infob>div{border:0;border-bottom:2px solid #111}.side{border-right:0}.card{padding:20px}.nav .pill{padding:8px 11px;font-size:14px}.fc{width:150px}.fc .im{height:120px}}
+</style></head>
+<body>
+<div class="top">JUS IKIN.</div>
+<nav class="nav"><div><button class="pill" data-v="beranda" aria-label="Beranda">🏠</button><button class="pill" data-v="menu">☰ Menu</button></div>
+<div><button class="pill" data-v="pesanan">Pesanan (<b id="cc">0</b>)</button><button class="pill" data-v="pembayaran">Pembayaran</button></div></nav>
+
+<main>
+<section id="beranda" class="view">
+ <div class="hero"><div>
+  <h1>Segarnya bikin hari lebih enak.</h1>
+  <span class="bar">Segar dari buah pilihan • Sejak 2020</span>
+  <p><b>Jus buah</b> dan <b>sop buah</b> untuk menemani aktivitas Anda. Diracik dari buah segar, disajikan dengan sepenuh hati.</p>
+  <button class="btn" style="background:#183b2c" data-menu="">PESAN SEKARANG</button></div>
+  <img src="canva://MAHY_tFmw6o/1" alt="Aneka minuman buah segar"></div>
+ <div class="cats"><h2>Menu</h2><span class="chip">Lagi mood apa hari ini?</span>
+  <div class="tiles">
+   <button class="tile" data-menu="jb"><img src="canva://MAHY_8moK7Q/1" alt=""><b>JUS<br>BUAH</b></button>
+   <button class="tile" data-menu="sb"><img src="canva://MAHZ1ONWTkc/1" alt=""><b>SOP<br>BUAH</b></button>
+   <button class="tile" data-menu="jm"><img src="canva://MAHZAaiKnQA/1" alt=""><b style="color:#2aa233">MIX<br>JUICE</b></button>
+  </div></div>
+ <div class="fav"><div class="favbox"><span>✨Our Favourites</span><h3>KENALAN SAMA ANDALAN KAMI!</h3><small>siapa tahu jadi favoritmu juga~</small>
+  <div class="car"><button class="arr" id="prev" aria-label="Sebelumnya">&lt;</button><div class="favs" id="favs"></div><button class="arr" id="next" aria-label="Berikutnya">&gt;</button></div></div></div>
+ <div class="info"><div class="infob">
+  <div><h4>Pembayaran</h4><span class="tag">Tunai &amp; Non-tunai</span></div>
+  <div><h4 style="font-weight:700">JAM OPERASI</h4><span class="hrs">🕒 07:00-21:00</span></div>
+  <div><h4>Pemesanan</h4><span class="tag">Delivery/Dine/Takeaway</span></div></div></div>
+ <div class="story"><img src="canva://MAHY_mKFupw/1" alt="">
+  <p>Berawal dari usaha rumahan <i>"Jus Alpukat"</i> yang dirintis sepasang suami istri pada tahun 2020, Jus Ikin hadir dengan komitmen menghadirkan kesegaran buah pilihan langsung dari Pasar Kramat Jati.<br><br>Dikenal luas dari mulut ke mulut di kawasan Bekasi dan Kelapa Gading, racikan jus mangga dan alpukat kami kini menjadi favorit mahasiswa serta pekerja, dan siap dipesan dengan praktis melalui Gojek dan Grab.</p></div>
+</section>
+
+<section id="menu" class="view" hidden>
+ <div class="mw"><aside class="side"><h2>Menu</h2><span class="mood">Lagi mood apa hari ini?</span><div id="groups"></div></aside>
+ <div class="mm"><input class="search" id="q" placeholder="🔍 Search" aria-label="Cari menu"><h1 id="mt"></h1><div class="chips" id="chips"></div><div class="grid" id="grid"></div></div></div>
+</section>
+
+<section id="pesanan" class="view" hidden>
+ <h1 class="t">Pemesanan</h1><p class="sub">Periksa pilihan Anda sebelum melanjutkan.</p>
+ <div class="two"><div class="card"><div id="items"></div>
+  <div id="empty" style="text-align:center;padding:30px 0"><p style="font-size:1.2rem">Keranjang masih kosong. Yuk, pilih minuman segar!</p><button class="btn" data-menu="">Jelajahi Menu</button></div></div>
+ <div class="card"><b style="font-size:1.4rem">Catatan pesanan</b><textarea id="notes" class="field" rows="3" maxlength="300" placeholder="Contoh: tanpa es"></textarea>
+  <b style="font-size:1.4rem;display:block;margin:18px 0 10px">Cara menerima pesanan.</b>
+  <div class="seg" id="seg"><button class="on" data-d="Diantar langsung dari Jus Ikin"><span>🛵</span>DELIVERY</button><button data-d="Makan di tempat"><span>🍴</span>DINE IN</button><button data-d="Ambil sendiri"><span>🛍️</span>TAKE AWAY</button></div>
+  <p id="dnote" style="color:#777"></p><hr>
+  <div class="row"><span>Subtotal</span><b id="sub">Rp0</b></div><div class="row"><span>Biaya layanan</span><b>Rp0</b></div><div class="row"><span>Ongkir</span><b id="fee">Rp0</b></div><hr>
+  <div class="row"><b>Total</b><b id="tot">Rp0</b></div>
+  <button class="btn" id="go" style="width:100%">Lanjut ke Pembayaran</button><p class="err" id="cerr" hidden></p></div></div>
+</section>
+
+<section id="pembayaran" class="view" hidden>
+ <h1 class="t">Pembayaran</h1><p class="sub">Kirim permintaan pesanan Anda di sini.</p>
+ <div id="co" class="two">
+  <div id="colL"><div class="card" id="qris"><b style="font-size:1.4rem">Bayar dengan QRIS</b><img class="qr" style="margin-top:16px" src="canva://MAHY_huh4Xo/1" alt="Kode QRIS Jus Ikin"><p style="text-align:center;color:#777">Pindai kode QRIS untuk metode pembayaran menggunakan QRIS</p></div></div>
+  <div id="colR"><form id="form" class="card" novalidate>
+   <label><b>Nama pemesan</b><input id="nm" class="field" maxlength="80" autocomplete="name" placeholder="Nama Anda"></label><br><br>
+   <label><b>Nomor telepon</b><input id="ph" class="field" type="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"></label><br><br>
+   <fieldset style="border:0;padding:0"><legend><b>Pembayaran</b></legend>
+    <label style="display:block;padding:6px 0"><input type="radio" name="pay" value="QRIS" checked> QRIS</label>
+    <label style="display:block;padding:6px 0"><input type="radio" name="pay" value="Tunai saat ambil"> Tunai saat ambil</label>
+    <label style="display:block;padding:6px 0"><input type="radio" name="pay" value="Transfer rekening"> Transfer rekening</label>
+    <div id="bank" hidden style="background:#f1f4e9;border-radius:12px;padding:10px"><small><b>Rekening demo (contoh, bukan rekening pembayaran nyata)</b></small>
+     <label style="display:block"><input type="radio" name="bk" value="BCA · 1234567890 · Jus Ikin (Demo)"> BCA · 1234567890 (Demo)</label>
+     <label style="display:block"><input type="radio" name="bk" value="BRI · 0987654321 · Jus Ikin (Demo)"> BRI · 0987654321 (Demo)</label>
+     <label style="display:block"><input type="radio" name="bk" value="Mandiri · 1122334455 · Jus Ikin (Demo)"> Mandiri · 1122334455 (Demo)</label></div></fieldset>
+   <p class="err" id="ferr" role="alert" hidden></p><br>
+   <button class="btn" type="submit" style="width:100%">Kirim Permintaan Pesanan</button></form>
+   <aside id="sum" class="card" style="margin-top:28px"><h2 style="margin:0 0 10px">Ringkasan pesanan</h2><div id="sitems"></div><hr><div class="row"><b>Total</b><b id="stot">Rp0</b></div>
+    <p id="sbank" hidden style="font-weight:600"></p><p style="color:#777;text-align:center">Belum dibayar. Metode pembayaran akan dikonfirmasi oleh kedai.</p></aside></div>
+ </div>
+ <div id="done" class="card" style="max-width:560px;margin:0 auto 60px;text-align:center" hidden><h2>Permintaan pesanan terkirim!</h2>
+  <p>Permintaan Anda berhasil dicatat. Kedai akan mengonfirmasi ketersediaan, pengambilan, dan pembayaran; ini bukan konfirmasi pembayaran.</p>
+  <p id="onum" style="font-weight:800"></p><p>Simpan nomor pesanan Anda saat menghubungi kedai.</p><button class="btn" data-v="game">Main sambil Menunggu</button></div>
+</section>
+
+<section id="game" class="view wrap" hidden>
+ <h1 class="t">Tangkap Buah</h1><p class="sub">Geser untuk membelah buah, hindari bom!</p>
+ <div style="max-width:640px;margin:auto"><p><b>Skor: <span id="sc">0</span> · Waktu: <span id="tm">30</span> · Nyawa: <span id="lv">3</span></b></p>
+ <div id="fl" class="fruit-field"><p id="gm" style="position:absolute;inset:0;display:grid;place-items:center;font-weight:700;margin:0;text-align:center">Siap bermain?</p></div><br><button class="btn" id="sg">Mulai Game</button></div>
+</section>
+</main>
+
+<footer><div><h2>Jus Ikin</h2>Buah segar, hari yang lebih cerah.</div>
+<div><b>Alamat:</b>Jl. Pondasi No.1, RT.9/RW.2, Kayu Putih, Kec. Pulo Gadung, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13210</div>
+<div><b>Nomor Telepon:</b>081585639478 / 085717932400</div></footer>
+<div id="toast" role="status" hidden></div>
+
+<script>
+// nama|harga|id gambar canva|grup|sub-kategori
+const G={jb:["Jus Buah",["Segar & Manis","Asam & Citrus","Creamy & Rich","Ringan & Mild"]],js:["Jus Sayur",[]],jm:["Jus Mix",["Sweet & Refreshing Mix","Tangy & Citrus Mix","Light & Fresh Mix"]],sb:["Sop Buah",["Fresh & Fruity","Creamy & Rich"]],dl:["Dessert & Lainnya",["Dessert Berbasis Buah","Minuman Citrus"]]};
+const P=`Jus Semangka|10000|MAHY_8moK7Q|jb|0
+Jus Melon|10000|MAHY_7twQJM|jb|0
+Jus Pepaya|10000|MAHY_yBw_0w|jb|0
+Jus Mangga|15000|MAHZAGykJMU|jb|0
+Jus Nanas|10000|MAHY_5Mf1Fs|jb|0
+Jus Jambu|10000|MAHY_xEENb4|jb|0
+Jus Naga|10000|MAHY_4naNuk|jb|0
+Jus Stroberi|17000|MAHZAIiiN2Q|jb|0
+Jus Sunkis|10000|MAHY_9l6dwk|jb|1
+Jus Terong Belanda|12000||jb|1
+Jus Belimbing|10000|MAHY_yGBRmY|jb|1
+Jus Alpukat|15000|MAHZAP_lSqw|jb|2
+Jus Durian|17000|MAHZAK9WZg4|jb|2
+Jus Sirsak|12000|MAHY_3e7A78|jb|2
+Jus Apel|13000|MAHZABzG6bg|jb|3
+Jus Wortel|10000|MAHY_wrach8|js|0
+Jus Tomat|10000|MAHY_4TLuLY|js|0
+Jus Buah Bit|12000|MAHY_5zBuQ8|js|0
+Pisang Mix Stroberi|17000|MAHZAL8lVMs|jm|0
+Stroberi Mix Naga|17000|MAHZAWYWSnw|jm|0
+Stroberi Mix Nanas|17000|MAHZAR5dVSg|jm|0
+Melon Mix Stroberi|17000|MAHZAX7OgNw|jm|0
+Naga Mix Pisang|17000|MAHZAdL8FsI|jm|0
+Mangga Mix Stroberi|17000|MAHZAeLw4cs|jm|0
+Apel Stroberi|17000|MAHZAS2i-Sk|jm|0
+Mangga Mix Jeruk|17000|MAHZATafstc|jm|1
+Apel Jeruk|17000|MAHZAXw_6HQ|jm|1
+Jambu Naga|17000|MAHZAaiKnQA|jm|2
+Sop Buah Original|15000|MAHZ1ONWTkc|sb|0
+Sop Buah Jambu|17000|MAHZ1IIpfFk|sb|0
+Sop Buah Melon|17000|MAHZ1GPQt5I|sb|0
+Sop Buah Jeruk|17000|MAHZ1LOC-xw|sb|0
+Sop Buah Naga|17000|MAHZ1CUoA8Y|sb|0
+Sop Buah Alpukat|20000|MAHZ1FvTBXA|sb|1
+Sop Buah Mangga|20000|MAHZ1HhvGfI|sb|1
+Sop Buah Durian|20000|MAHZ1JzU7Jk|sb|1
+Es Teler|17000|MAHZ1E_Zrq0|dl|0
+Es Campur|15000|MAHZ1FcK9h4|dl|0
+Alpukat Kocok|15000|MAHZ1M6XWe8|dl|0
+Jeruk Panas|8000|MAHZ1FsXyIY|dl|1
+Jeruk Lemon|10000|https://images.pexels.com/photos/96974/pexels-photo-96974.jpeg?auto=compress&cs=tinysrgb&w=800|dl|1`.split("\n").map(l=>{const[n,p,i,g,s]=l.split("|");return{n,p:+p,i,g,s:+s}});
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const money=n=>"Rp"+n.toLocaleString("id-ID");
+const im=i=>i?`<img loading="lazy" src="${i.startsWith("http")?i:"canva://"+i+"/1"}" alt="">`:"";
+const cart=new Map();let cur="jb",sub=-1,delivery="Diantar langsung dari Jus Ikin",unlocked=false;
+function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2500)}
+function show(v){
+ if(v==="game"&&!unlocked){toast("Mini game tersedia setelah pesanan berhasil dikirim.");return}
+ $$(".view").forEach(e=>e.hidden=e.id!==v);
+ $$(".nav .pill").forEach(e=>e.classList.toggle("on",e.dataset.v===v));
+ if(v==="pesanan")renderCart();if(v==="pembayaran")renderPay();if(v==="menu")renderMenu();
+ scrollTo({top:0})}
+function openMenu(g){if(g){cur=g;sub=-1;$("#q").value=""}show("menu");}
+// ---- menu
+function renderMenu(){
+ $("#groups").innerHTML=Object.entries(G).map(([k,[n,s]])=>`<button class="grp ${k===cur?"on":""}" data-g="${k}">${n}<span>${k===cur?"⌄":"⌃"}</span></button>`+(k===cur&&s.length?`<div class="subs">${s.map((x,i)=>`<button data-s="${i}">${x}</button>`).join("")}</div>`:"")).join("");
+ const q=$("#q").value.trim().toLowerCase();
+ $("#mt").textContent=q?"Hasil pencarian":G[cur][0];
+ $("#chips").innerHTML=q?"":["All",...G[cur][1]].map((x,i)=>`<button class="${i-1===sub?"on":""}" data-s="${i-1}">${x}</button>`).join("");
+ const list=P.map((p,id)=>({...p,id})).filter(p=>q?p.n.toLowerCase().includes(q):p.g===cur&&(sub<0||p.s===sub));
+ $("#grid").innerHTML=list.length?list.map(p=>`<div class="pc"><div class="im">${im(p.i)}</div><b>${p.n}</b><span>${money(p.p)}</span><button data-add="${p.id}" aria-label="Tambah ${p.n}">+</button></div>`).join(""):"<p>Menu tidak ditemukan.</p>";
+}
+// ---- favourites
+const FAV=[3,11,8,1,6,0];let fi=0;
+function renderFav(){const n=innerWidth<800?2:3;$("#favs").innerHTML=Array.from({length:n},(_,k)=>{const id=FAV[(fi+k)%FAV.length],p=P[id];return`<div class="fc"><div class="im">${im(p.i)}<span class="bs">BEST SELLER</span></div><b>${p.n}</b><br>${money(p.p)}<br><button class="btn" style="padding:6px 12px;min-height:0;margin-top:6px" data-add="${id}">Tambah</button></div>`}).join("")}
+// ---- cart
+const total=()=>[...cart].reduce((s,[i,q])=>s+P[i].p*q,0);
+const fee=()=>delivery.startsWith("Diantar")?5000:0;
+function setQty(i,q){q>0?cart.set(i,Math.min(q,99)):cart.delete(i);$("#cc").textContent=[...cart.values()].reduce((a,b)=>a+b,0);renderCart();renderPay()}
+function renderCart(){
+ $("#empty").hidden=cart.size>0;
+ $("#items").innerHTML=[...cart].map(([i,q])=>`<div class="row" style="border-bottom:1px solid #e5e8dc;align-items:center"><div><b>${P[i].n}</b><br><small>${money(P[i].p)} · Subtotal ${money(P[i].p*q)}</small></div><div class="qty"><button data-q="${i}" data-d="-1" aria-label="Kurangi">−</button> <b>${q}</b> <button data-q="${i}" data-d="1" aria-label="Tambah">+</button></div></div>`).join("");
+ $("#sub").textContent=money(total());$("#fee").textContent=money(fee());$("#tot").textContent=money(total()+fee());
+ $("#dnote").textContent=fee()?"Diantar langsung dari Jus Ikin (ongkir Rp5.000). Pengantaran lewat layanan pihak ketiga tidak tersedia di halaman ini.":"Hubungi kedai untuk lokasi pengambilan / tempat makan.";
+}
+// ---- payment
+function renderPay(){
+ $("#sitems").innerHTML=cart.size?[...cart].map(([i,q])=>`<div class="row"><span>${q} × ${P[i].n}</span><b>${money(q*P[i].p)}</b></div>`).join(""):"<p>Belum ada produk dalam pesanan.</p>";
+ $("#stot").textContent=money(total()+fee());
+ const pay=document.querySelector('[name=pay]:checked').value,bk=document.querySelector('[name=bk]:checked')?.value;
+ const q=pay==="QRIS";$("#qris").hidden=!q;(q?$("#colR"):$("#colL")).append($("#sum")); // QRIS: ringkasan di bawah form (kanan); selain QRIS: ringkasan di kiri, form di kanan
+ $("#bank").hidden=pay!=="Transfer rekening";
+ $("#sbank").hidden=!(pay==="Transfer rekening"&&bk);$("#sbank").textContent=bk?"Rekening demo dipilih: "+bk:"";
+}
+// ---- game
+let sc,tl,lv,run=false,T1,T2;
+function hurt(){if(!run)return;$("#lv").textContent=--lv;if(lv<=0)end()}
+function end(){run=false;clearInterval(T1);clearInterval(T2);$("#fl").querySelectorAll(".fr").forEach(e=>{clearInterval(e._t);e.remove()});$("#gm").hidden=false;$("#gm").textContent="Selesai! Skor akhir: "+sc;$("#sg").hidden=false;$("#sg").textContent="Ulangi"}
+function spawn(){const L=$("#fl"),f=document.createElement("div"),b=Math.random()<.18;f.className="fr";f.dataset.b=b?1:"";f.textContent=b?"💣":"🍉🍎🍌🥭🍓🍍🥝🍈".match(/./gu)[Math.random()*8|0];f.style.left=Math.random()*(L.clientWidth-60)+"px";let y=L.clientHeight;f.style.top=y+"px";L.append(f);f._t=setInterval(()=>{y-=5;f.style.top=y+"px";if(y<-60){clearInterval(f._t);f.remove();if(!b)hurt()}},35)}
+function slice(f){if(!run||!f.isConnected)return;clearInterval(f._t);f.remove();if(f.dataset.b){hurt();toast("Bom! Nyawa berkurang.")}else{$("#sc").textContent=++sc}}
+function start(){sc=0;tl=30;lv=3;run=true;$("#sc").textContent=0;$("#tm").textContent=30;$("#lv").textContent=3;$("#gm").hidden=true;$("#sg").hidden=true;T1=setInterval(spawn,650);T2=setInterval(()=>{$("#tm").textContent=--tl;if(tl<=0)end()},1000)}
+// ---- events
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.v)show(t.dataset.v);
+ else if(t.dataset.menu!==undefined)openMenu(t.dataset.menu);
+ else if(t.dataset.g){cur=t.dataset.g;sub=-1;renderMenu()}
+ else if(t.dataset.s!==undefined){sub=+t.dataset.s;renderMenu()}
+ else if(t.dataset.add!==undefined){const i=+t.dataset.add;setQty(i,(cart.get(i)||0)+1);toast(P[i].n+" ditambahkan ke pesanan.")}
+ else if(t.dataset.q!==undefined){const i=+t.dataset.q;setQty(i,(cart.get(i)||0)+ +t.dataset.d)}
+ else if(t.parentElement.id==="seg"){delivery=t.dataset.d;$$("#seg button").forEach(b=>b.classList.toggle("on",b===t));renderCart();renderPay()}
+});
+$("#q").oninput=renderMenu;
+$("#prev").onclick=()=>{fi=(fi+FAV.length-1)%FAV.length;renderFav()};$("#next").onclick=()=>{fi=(fi+1)%FAV.length;renderFav()};
+$("#go").onclick=()=>{if(!cart.size){$("#cerr").textContent="Tambahkan setidaknya satu produk sebelum melanjutkan.";$("#cerr").hidden=false;return}$("#cerr").hidden=true;show("pembayaran")};
+$$("[name=pay],[name=bk]").forEach(r=>r.onchange=renderPay);
+$("#form").onsubmit=async e=>{
+ e.preventDefault();const err=m=>{$("#ferr").textContent=m;$("#ferr").hidden=false};$("#ferr").hidden=true;
+ if(!cart.size)return err("Keranjang kosong. Pilih produk terlebih dahulu.");
+ const name=$("#nm").value.trim(),phone=$("#ph").value.replace(/[\s-]/g,""),pay=document.querySelector("[name=pay]:checked").value,bk=document.querySelector("[name=bk]:checked")?.value||"";
+ if(name.length<2)return err("Masukkan nama pemesan minimal 2 karakter.");
+ if(!/^(\+?62|0)8\d{7,12}$/.test(phone))return err("Masukkan nomor telepon Indonesia yang valid.");
+ if(pay==="Transfer rekening"&&!bk)return err("Pilih salah satu rekening demo untuk melanjutkan.");
+ const b=e.submitter;b.disabled=true;
+ try{
+  const r=await fetch("https://script.google.com/macros/s/AKfycbwWdSMaZ_5YBSESS1c0NZrZW0CxTwqrorIEYQFkxTyUjwgJ4khtYX44126pKajfwog5/exec",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({customer_name:name,customer_phone:phone,items:[...cart].map(([i,q])=>({product_name:P[i].n,quantity:q,unit_price:P[i].p})),payment_method:pay,bank_account:bk,delivery_method:delivery,delivery_fee:fee(),notes:$("#notes").value.trim()})});
+  if(!r.ok)throw new Error("HTTP request gagal.");
+  let res;try{res=JSON.parse(await r.text())}catch{throw new Error("Respons server bukan JSON yang valid.")}
+  if(res.success!==true)return err(res.message||"Pesanan gagal disimpan. Silakan coba lagi.");
+  const m=String(res.order_id??"").trim().match(/^(?:IKI-)?(\d+)$/i);
+  if(!m)return err("Nomor pesanan tidak tersedia dari sistem. Silakan coba lagi.");
+  unlocked=true;$("#onum").textContent="Nomor pesanan: IKI-"+m[1];$("#co").hidden=true;$("#done").hidden=false;cart.clear();setQty(-1,0);
+ }catch(x){err(x.message||"Pesanan gagal dikirim.")}finally{b.disabled=false}};
+const fl=$("#fl");let down=false;
+fl.onpointerdown=()=>down=true;addEventListener("pointerup",()=>down=false);
+fl.onpointermove=e=>{if(down)document.elementsFromPoint(e.clientX,e.clientY).filter(x=>x.classList.contains("fr")).forEach(slice)};
+fl.onclick=e=>{if(e.target.classList.contains("fr"))slice(e.target)};
+$("#sg").onclick=start;
+renderFav();addEventListener("resize",renderFav);renderCart();
+</script>
+</body></html>
